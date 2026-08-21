@@ -1,0 +1,3 @@
+require('dotenv').config(); const express = require('express'); const cors = require('cors'); const connectDB = require('./config/db'); const errorHandler = require('./middleware/errorMiddleware');
+const app = express(); app.use(cors({ origin: (process.env.CLIENT_ORIGIN || 'http://localhost:5173').split(','), credentials:true })); app.use(express.json()); app.get('/health', (_,res) => res.json({ok:true})); app.use('/api/auth', require('./routes/authRoutes')); app.use('/api/tasks', require('./routes/taskRoutes')); app.use(errorHandler);
+connectDB().then(() => app.listen(process.env.PORT || 4000, () => console.log(`API on :${process.env.PORT || 4000}`))).catch(err => { console.error('Database connection failed', err); process.exit(1); });

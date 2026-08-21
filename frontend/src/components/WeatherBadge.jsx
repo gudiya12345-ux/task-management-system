@@ -1,0 +1,1 @@
+export default function WeatherBadge({ weather, location }) { if (!location) return null; return <small className="weather">☀ {weather ? `${weather.temperature}°C · ${weather.condition}` : `Weather for ${location}`}</small>; }
